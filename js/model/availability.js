@@ -80,6 +80,10 @@ const GAME_EVENTS = {
     // no code published yet.
     717: { how: "Mystery Gift", from: "2026-12-10", until: "2027-02-04" },
   },
+  pogo: {
+    // Serebii GO event page (tropicalparadise.shtml): Tropical Paradise, Dec 1 – 7 2026, new Shiny Pyukumuku.
+    771: { how: "Shiny debut in Tropical Paradise", from: "2026-12-01", until: "2026-12-07" },
+  },
 };
 const day = d => new Date(`${d}T12:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 const today = () => new Date().toISOString().slice(0, 10);
