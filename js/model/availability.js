@@ -71,7 +71,8 @@ const GAME_LOCKS = {
 // that game's total (like Mew in FireRed & LeafGreen), and the game shows it as event only with
 // the dates, worded by today's date. An event for a Pokémon that can also be hunted there only
 // shows at the top of the Shiny Dex.
-// Dates are YYYY-MM-DD; `until` is the last day, left out while the end isn't known.
+// Dates are YYYY-MM-DD; `until` is the last day, left out while the end isn't known. `event` is the
+// name of the in-game event it comes with (GO), shown on phones, where the `how` line is left out.
 const GAME_EVENTS = {
   lza: {
     // Serebii serial-code page: code CELEBRATE30TH, Nov 12 2026 – Jan 7 2027.
@@ -82,7 +83,7 @@ const GAME_EVENTS = {
   },
   pogo: {
     // Serebii GO event page (tropicalparadise.shtml): Tropical Paradise, Dec 1 – 7 2026, new Shiny Pyukumuku.
-    771: { how: "Shiny debut in Tropical Paradise", from: "2026-12-01", until: "2026-12-07" },
+    771: { how: "Shiny debut in Tropical Paradise", event: "Tropical Paradise", from: "2026-12-01", until: "2026-12-07" },
   },
 };
 const day = d => new Date(`${d}T12:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });

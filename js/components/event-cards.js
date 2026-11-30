@@ -26,6 +26,7 @@ const card = e => {
       <span class="ev-when"><i aria-hidden="true"></i>${when(e)}</span>
       <b class="ev-name">Shiny ${esc(m.name)}</b>
       <span class="ev-game">${esc(g.name)}</span>
+      ${e.event ? `<span class="ev-event">${esc(e.event)}</span>` : ""}
       <span class="ev-how">${esc(e.how)} · ${dates(e)}</span>
       ${e.code ? `<span class="ev-code" title="Code for Mystery Gift"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"/></svg>${esc(e.code)}</span>`
         : got ? `<span class="ev-got">✓ In your collection</span>` : ""}
