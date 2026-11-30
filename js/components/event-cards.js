@@ -54,7 +54,8 @@ export function eventSlides(perSlide = 2) {
   const slides = [], byGame = new Map();
   for (const e of activeEvents()) byGame.set(e.gid, [...(byGame.get(e.gid) || []), e]);
   for (const [gid, evs] of byGame) {
-    const { accent, accent2, heroLook: bg } = GAME_INFO[gid];
+    // heroAccent: hero colours (border, glow) that suit the game's own background better than its accent.
+    const { heroLook: bg, heroAccent: [accent, accent2] = [GAME_INFO[gid].accent, GAME_INFO[gid].accent2] } = GAME_INFO[gid];
     for (let i = 0; i < evs.length; i += perSlide)
       slides.push({ key: `${gid}:${evs[i].dex}`, accent, accent2, bg, html: evs.slice(i, i + perSlide).map(card).join("") });
   }

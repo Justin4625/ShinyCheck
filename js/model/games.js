@@ -46,7 +46,7 @@ export const GAME_INFO = {
   lza:  { name: "Legends: Z-A", abbr: "Z-A", released: "2025-10-16", accent: "#06b6d4", accent2: "#2bd67b", logo: "logos/plzaLogo.png",
           heroLook: "neon-lumiose", sections: [["", "Lumiose"], ["M", "Mega Dimension"]] },
   pogo: { name: "Pokémon GO", abbr: "GO", released: "2016-07-06", short: "GO", accent: "#10b981", accent2: "#3b82f6", logo: "logos/pogoLogo.png", logOnly: true, noOdds: true,
-          heroLook: "go-night-map", sections: [] },
+          heroLook: "go-night-map", heroAccent: ["#8badc4", "#3b82f6"], sections: [] },
   home: { name: "Pokémon HOME", abbr: "HOME", released: "2020-02-12", short: "HOME", accent: "#14b8a6", accent2: "#6366f1", logo: "logos/homeLogo.png", logOnly: true, noOdds: true, sections: [] },
 };
 export const gamePrefix = v => v.replace(/[0-9]/g, "");
