@@ -5,6 +5,7 @@
 // css/38-release-looks.css (used while no shiny event is on); without one it's the starry sky.
 // On localhost, ?release gives games without a date a preview date (core/preview.js).
 import { releasePreview } from "../core/preview.js";
+import { localToday } from "../core/util.js";
 
 export const UPCOMING_GAMES = [
   // Announced Feb 27, 2026 for Nintendo Switch 2, "2027" (pokemon.com / Serebii, checked Nov 2026);
@@ -14,7 +15,7 @@ export const UPCOMING_GAMES = [
 ];
 const OUT_NOW_DAYS = 14;
 const day = d => new Date(`${d}T12:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
-const today = () => new Date().toISOString().slice(0, 10);
+const today = () => localToday();
 const daysTo = d => Math.round((new Date(`${d}T12:00:00Z`) - new Date(`${today()}T12:00:00Z`)) / 864e5);
 // Games with a date that are still to come, or came out less than OUT_NOW_DAYS ago; soonest first.
 export const upcomingReleases = () => UPCOMING_GAMES.map(g => g.date || !releasePreview ? g : { ...g, date: releasePreview })

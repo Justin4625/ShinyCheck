@@ -1,5 +1,6 @@
 // Which shinies can be had: shiny locks (overall and per game) and event-only Pokémon.
 import { GAMES } from "../core/config.js";
+import { localToday } from "../core/util.js";
 import { GAME_INFO } from "./games.js";
 
 // Shiny availability (checked Sept 2026 against Serebii's unavailable-Shiny table and
@@ -87,7 +88,7 @@ const GAME_EVENTS = {
   },
 };
 const day = d => new Date(`${d}T12:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
-const today = () => new Date().toISOString().slice(0, 10);
+const today = () => localToday();
 const eventNote = ({ how: h, code, from, until }) => {
   const t = today(), how = code ? `${h} with the code ${code}` : h;
   if (t < from) return `Coming via ${how} on ${day(from)}.`;
