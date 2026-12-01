@@ -85,8 +85,9 @@ const GAME_EVENTS = {
     717: { how: "Mystery Gift", from: "2026-12-10", until: "2027-02-04" },
   },
   pogo: {
-    // Serebii GO event page (tropicalparadise.shtml): Tropical Paradise, Dec 1 – 7 2026, new Shiny Pyukumuku.
-    771: { how: "Shiny debut in Tropical Paradise", event: "Tropical Paradise", from: "2026-12-01", until: "2026-12-07" },
+    // Serebii GO event page (tropicalparadise.shtml): Tropical Paradise, Dec 1 – 7 2026, new Shiny Pyukumuku;
+    // times from Leek Duck (events/tropical-paradise-2026): Dec 1 10:00 – Dec 7 20:00 local time.
+    771: { how: "Shiny debut in Tropical Paradise", event: "Tropical Paradise", from: "2026-12-01 10:00", until: "2026-12-07 20:00" },
   },
 };
 const day = d => new Date(`${d.slice(0, 10)}T12:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
