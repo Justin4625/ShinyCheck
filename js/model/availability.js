@@ -76,6 +76,8 @@ const GAME_LOCKS = {
 // A local start/end time can follow the date ("2026-12-01 10:00"): Pokémon GO events start and end
 // at the same local time everywhere (dates from Serebii first, times from Leek Duck). `event` is the
 // name of the in-game event it comes with (GO), shown on phones, where the `how` line is left out.
+// `boosted: true` marks an event that only raises the shiny odds (outbreaks, raids, Community Day…)
+// instead of handing out the shiny: its card gets a "Boosted odds" label, on phones too.
 const GAME_EVENTS = {
   lza: {
     // Serebii serial-code page: code CELEBRATE30TH, Nov 12 2026 – Jan 7 2027.

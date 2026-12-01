@@ -1,5 +1,6 @@
 // The Shiny Dex hero's slides: shiny events running now or coming soon (activeEvents in
-// model/availability.js) with sprite, game, dates and serial code, grouped per game, and new games
+// model/availability.js) with sprite, game, dates and serial code (and a "Boosted odds" label
+// when the shiny isn't guaranteed, only more likely), grouped per game, and new games
 // counting down to their release (model/releases.js). js/components/event-slides.js shows them.
 import { has } from "../core/collection.js";
 import { esc } from "../core/util.js";
@@ -25,6 +26,7 @@ const card = e => {
     <div class="ev-body">
       <span class="ev-when"><i aria-hidden="true"></i>${when(e)}</span>
       <b class="ev-name">Shiny ${esc(m.name)}</b>
+      ${e.boosted ? `<span class="ev-boost" title="Boosted shiny odds: the shiny isn't guaranteed">Boosted odds</span>` : ""}
       <span class="ev-game">${esc(g.name)}</span>
       ${e.event ? `<span class="ev-event">${esc(e.event)}</span>` : ""}
       <span class="ev-how">${esc(e.how)} · ${dates(e)}</span>

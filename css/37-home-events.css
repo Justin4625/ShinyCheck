@@ -87,6 +87,12 @@ html[data-hero-slides] #homeView .hero:not(.ready) {
 .ev-when i { width: 6px; height: 6px; border-radius: 50%; background: #fff; opacity: .5; }
 .ev-card.live .ev-when i { background: #2bd67b; opacity: 1; box-shadow: 0 0 8px #2bd67b; }
 .ev-name { font-size: 17px; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; text-shadow: 0 2px 10px rgba(0, 0, 0, .35); }
+/* Boosted odds (the shiny isn't guaranteed): a small gold label under the name. */
+.ev-boost {
+  margin: -1px 0 1px; padding: 3px 6px 2px; border-radius: 6px;
+  font: 700 9px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap;
+  color: #ffe08a; background: rgba(255, 196, 0, .16); border: 1px solid rgba(255, 210, 90, .55);
+}
 /* The game, in its own colours (lightened so it reads on the night sky). */
 .ev-game {
   margin-top: -2px; font-size: 12px; font-weight: 800; letter-spacing: -.01em;
@@ -119,6 +125,7 @@ html[data-hero-slides] #homeView .hero:not(.ready) {
   .ev-body { flex: 1; min-width: 0; gap: 2px; padding-top: 4px; }
   .ev-when { font-size: 8.5px; letter-spacing: .04em; }
   .ev-name { font-size: 14.5px; }
+  .ev-boost { margin: 1px 0 2px; padding: 2px 5px 1px; font-size: 8px; }
   .ev-game { font-size: 11px; margin-top: 0; }
   .ev-how { display: none; }
   .ev-event { display: block; font-size: 11px; line-height: 1.25; color: rgba(255, 255, 255, .72); }
