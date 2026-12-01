@@ -121,7 +121,7 @@ const eventNote = ev => {
   return `Only via ${how}${until ? `, until ${day(until)}` : ` since ${day(from)}`}.`;
 };
 // Shiny Dex hero: events running now or starting within SOON_DAYS, soonest first.
-const SOON_DAYS = 30;
+const SOON_DAYS = 3; // owner's choice (Dec 2026): a card shows up 3 days before the event starts
 const daysTo = d => Math.round((new Date(`${d.slice(0, 10)}T12:00:00Z`) - new Date(`${today()}T12:00:00Z`)) / 864e5);
 const allEvents = () => [
   ...Object.entries(GAME_EVENTS).flatMap(([gid, evs]) => Object.entries(evs).map(([dex, ev]) => ({ gid, dex: +dex, ...ev }))),
