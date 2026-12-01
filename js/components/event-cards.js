@@ -10,8 +10,8 @@ import { upcomingReleases } from "../model/releases.js";
 
 const monFor = dex => mons.find(m => +m.dex === dex && !m.variant) || mons.find(m => +m.dex === dex);
 const when = e => e.live
-  ? e.until ? `Live · ${e.days ? `${e.days} day${e.days === 1 ? "" : "s"} left` : "last day"}` : "Live now"
-  : e.days === 1 ? "Starts tomorrow" : `Starts in ${e.days} days`;
+  ? e.until ? `Live · ${e.days ? `${e.days} day${e.days === 1 ? "" : "s"} left` : e.untilTime ? `until ${e.untilTime}` : "last day"}` : "Live now"
+  : e.days <= 0 ? `Starts at ${e.fromTime}` : e.days === 1 ? "Starts tomorrow" : `Starts in ${e.days} days`;
 const dates = e => e.live ? (e.until ? `Until ${e.untilLabel}` : `Since ${e.fromLabel}`) : `${e.fromLabel}${e.until ? ` – ${e.untilLabel}` : ""}`;
 
 const card = e => {

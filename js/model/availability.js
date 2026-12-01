@@ -72,7 +72,9 @@ const GAME_LOCKS = {
 // that game's total (like Mew in FireRed & LeafGreen), and the game shows it as event only with
 // the dates, worded by today's date. An event for a Pokémon that can also be hunted there only
 // shows at the top of the Shiny Dex.
-// Dates are YYYY-MM-DD; `until` is the last day, left out while the end isn't known. `event` is the
+// Dates are YYYY-MM-DD in local time; `until` is the last day, left out while the end isn't known.
+// A local start/end time can follow the date ("2026-12-01 10:00"): Pokémon GO events start and end
+// at the same local time everywhere (dates from Serebii first, times from Leek Duck). `event` is the
 // name of the in-game event it comes with (GO), shown on phones, where the `how` line is left out.
 const GAME_EVENTS = {
   lza: {
@@ -87,22 +89,29 @@ const GAME_EVENTS = {
     771: { how: "Shiny debut in Tropical Paradise", event: "Tropical Paradise", from: "2026-12-01", until: "2026-12-07" },
   },
 };
-const day = d => new Date(`${d}T12:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+const day = d => new Date(`${d.slice(0, 10)}T12:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 const today = () => localToday();
-const eventNote = ({ how: h, code, from, until }) => {
-  const t = today(), how = code ? `${h} with the code ${code}` : h;
-  if (t < from) return `Coming via ${how} on ${day(from)}.`;
+// "YYYY-MM-DD HH:MM" → that moment on this device's clock; a date alone starts at 0:00, or for an
+// end date runs through 23:59:59.
+const at = (s, end) => new Date(`${s.slice(0, 10)}T${s.slice(11) || (end ? "23:59:59" : "00:00")}`);
+const started = ev => new Date() >= at(ev.from);
+const ended = ev => !!ev.until && new Date() > at(ev.until, true);
+const clock = s => s.length > 10 ? at(s).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }) : null;
+const eventNote = ev => {
+  const { how: h, code, from, until } = ev, how = code ? `${h} with the code ${code}` : h;
+  if (!started(ev)) return `Coming via ${how} on ${day(from)}.`;
   // Once it's over the code is no use any more, so it's left out.
-  if (until && t > until) return `Was only via ${h} (${day(from)} – ${day(until)}).`;
+  if (ended(ev)) return `Was only via ${h} (${day(from)} – ${day(until)}).`;
   return `Only via ${how}${until ? `, until ${day(until)}` : ` since ${day(from)}`}.`;
 };
 // Shiny Dex hero: events running now or starting within SOON_DAYS, soonest first.
 const SOON_DAYS = 30;
-const daysTo = d => Math.round((new Date(`${d}T12:00:00Z`) - new Date(`${today()}T12:00:00Z`)) / 864e5);
+const daysTo = d => Math.round((new Date(`${d.slice(0, 10)}T12:00:00Z`) - new Date(`${today()}T12:00:00Z`)) / 864e5);
 export const activeEvents = () => Object.entries(GAME_EVENTS).flatMap(([gid, evs]) => Object.entries(evs).map(([dex, ev]) => {
-  const live = today() >= ev.from;
-  return { gid, dex: +dex, ...ev, live, days: live ? (ev.until ? daysTo(ev.until) : null) : daysTo(ev.from), fromLabel: day(ev.from), untilLabel: ev.until && day(ev.until) };
-})).filter(e => (e.live ? !e.until || e.days >= 0 : e.days <= SOON_DAYS)).sort((a, b) => b.live - a.live || a.from.localeCompare(b.from));
+  const live = started(ev);
+  return { gid, dex: +dex, ...ev, live, over: ended(ev), days: live ? (ev.until ? daysTo(ev.until) : null) : daysTo(ev.from),
+    fromLabel: day(ev.from), untilLabel: ev.until && day(ev.until), fromTime: clock(ev.from), untilTime: ev.until && clock(ev.until) };
+})).filter(e => (e.live ? !e.over : e.days <= SOON_DAYS)).sort((a, b) => b.live - a.live || a.from.localeCompare(b.from));
 // Event-only shinies (EVENT_ONLY, GAME_EVENTS) never count toward a game's total, like locks.
 export const lockedIn = (m, gid) => !!gid && (SHINY_LOCKED.has(+m.dex) || !!EVENT_ONLY[+m.dex]
   || (GAME_LOCKS[gid] || []).some(k => k === +m.dex || k === `${+m.dex}:${m.form}`));
