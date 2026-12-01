@@ -92,6 +92,19 @@ const GAME_EVENTS = {
     771: { how: "Shiny debut in Tropical Paradise", event: "Tropical Paradise", from: "2026-12-01 10:00", until: "2026-12-07 20:00" },
   },
 };
+// Events for many Pokémon at once (e.g. a recap Community Day): ONE hero card with the event's
+// logo and the Pokémon's sprites per day (`rows`: label → dex numbers), instead of a card each.
+// Same fields as GAME_EVENTS otherwise; they only show in the hero.
+const EVENT_GROUPS = {
+  pogo: [
+    // Serebii (front page news Nov 20 2026, communityday.shtml): December Community Day, Dec 12 & 13 2026,
+    // 14:00 – 17:00 local time each day, shiny boost for that day's Pokémon (Saturday also Alolan Vulpix,
+    // left out: regional form); same times on Leek Duck (events/december-communityday2026).
+    { name: "December Community Day", logo: "logos/communityDayLogo.png", how: "Community Day, 2 – 5 PM each day", boosted: true,
+      rows: { "Dec 12": [37, 810, 813, 915, 957, 393], "Dec 13": [570, 624, 816, 827, 996, 443, 633] },
+      from: "2026-12-12 14:00", until: "2026-12-13 17:00" },
+  ],
+};
 const day = d => new Date(`${d.slice(0, 10)}T12:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 const today = () => localToday();
 // "YYYY-MM-DD HH:MM" → that moment on this device's clock; a date alone starts at 0:00, or for an
@@ -110,11 +123,15 @@ const eventNote = ev => {
 // Shiny Dex hero: events running now or starting within SOON_DAYS, soonest first.
 const SOON_DAYS = 30;
 const daysTo = d => Math.round((new Date(`${d.slice(0, 10)}T12:00:00Z`) - new Date(`${today()}T12:00:00Z`)) / 864e5);
-export const activeEvents = () => Object.entries(GAME_EVENTS).flatMap(([gid, evs]) => Object.entries(evs).map(([dex, ev]) => {
+const allEvents = () => [
+  ...Object.entries(GAME_EVENTS).flatMap(([gid, evs]) => Object.entries(evs).map(([dex, ev]) => ({ gid, dex: +dex, ...ev }))),
+  ...Object.entries(EVENT_GROUPS).flatMap(([gid, evs]) => evs.map(ev => ({ gid, dex: Object.values(ev.rows)[0][0], ...ev }))),
+];
+export const activeEvents = () => allEvents().map(ev => {
   const live = started(ev);
-  return { gid, dex: +dex, ...ev, live, over: ended(ev), days: live ? (ev.until ? daysTo(ev.until) : null) : daysTo(ev.from),
+  return { ...ev, live, over: ended(ev), days: live ? (ev.until ? daysTo(ev.until) : null) : daysTo(ev.from),
     fromLabel: day(ev.from), untilLabel: ev.until && day(ev.until), fromTime: clock(ev.from), untilTime: ev.until && clock(ev.until) };
-})).filter(e => (e.live ? !e.over : e.days <= SOON_DAYS)).sort((a, b) => b.live - a.live || a.from.localeCompare(b.from));
+}).filter(e => (e.live ? !e.over : e.days <= SOON_DAYS)).sort((a, b) => b.live - a.live || a.from.localeCompare(b.from));
 // Event-only shinies (EVENT_ONLY, GAME_EVENTS) never count toward a game's total, like locks.
 export const lockedIn = (m, gid) => !!gid && (SHINY_LOCKED.has(+m.dex) || !!EVENT_ONLY[+m.dex]
   || (GAME_LOCKS[gid] || []).some(k => k === +m.dex || k === `${+m.dex}:${m.form}`));

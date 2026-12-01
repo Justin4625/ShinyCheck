@@ -1,5 +1,5 @@
 // The Shiny Dex hero's slides: shiny events running now or coming soon (activeEvents in
-// model/availability.js) with sprite, game, dates and serial code (and a "Boosted odds" label
+// model/availability.js) with sprite (or, for an event with many Pokémon, its logo and their sprites), game, dates and serial code (and a "Boosted odds" label
 // when the shiny isn't guaranteed, only more likely), grouped per game, and new games
 // counting down to their release (model/releases.js). js/components/event-slides.js shows them.
 import { has } from "../core/collection.js";
@@ -36,6 +36,25 @@ const card = e => {
   </div>`;
 };
 
+// An event for many Pokémon at once (EVENT_GROUPS): the event's logo, its name, and per day a row of
+// the Pokémon's shiny sprites, each opening that Pokémon.
+const groupCard = e => {
+  const g = GAME_INFO[e.gid];
+  const rows = Object.entries(e.rows).map(([label, dexes]) => `<span class="ev-row"><em>${esc(label)}</em>${dexes.map(monFor).filter(Boolean)
+    .map(m => `<button data-jump="${m.id}" title="Shiny ${esc(m.name)}" class="${has(m) ? "got" : ""}"><img src="${m.sprite}" alt="Shiny ${esc(m.name)}"></button>`).join("")}</span>`).join("");
+  return `<div class="ev-card ev-group ${e.live ? "live" : "soon"}" style="--accent:${g.accent};--accent2:${g.accent2}">
+    <span class="ev-art" aria-hidden="true"><img class="ev-sprite ev-logo" src="${e.logo}" alt=""><i>✦</i><i>✦</i><i>✦</i></span>
+    <div class="ev-body">
+      <span class="ev-when"><i aria-hidden="true"></i>${when(e)}</span>
+      <b class="ev-name">${esc(e.name)}</b>
+      ${e.boosted ? `<span class="ev-boost" title="Boosted shiny odds: the shiny isn't guaranteed">Boosted odds</span>` : ""}
+      <span class="ev-game">${esc(g.name)}</span>
+      <span class="ev-how">${esc(e.how)}</span>
+    </div>
+    <div class="ev-rows">${rows}</div>
+  </div>`;
+};
+
 // A new game with an announced release date: its logo (or name) and a countdown in days.
 const releaseCard = r => {
   const out = r.days <= 0;
@@ -58,8 +77,11 @@ export function eventSlides(perSlide = 2) {
   for (const [gid, evs] of byGame) {
     // heroAccent: hero colours (border, glow) that suit the game's own background better than its accent.
     const { heroLook: bg, heroAccent: [accent, accent2] = [GAME_INFO[gid].accent, GAME_INFO[gid].accent2] } = GAME_INFO[gid];
-    for (let i = 0; i < evs.length; i += perSlide)
-      slides.push({ key: `${gid}:${evs[i].dex}`, accent, accent2, bg, html: evs.slice(i, i + perSlide).map(card).join("") });
+    // A group event (EVENT_GROUPS) is big enough to get a slide of its own.
+    const groups = evs.filter(e => e.rows), single = evs.filter(e => !e.rows);
+    const sets = [...groups.map(e => [e]), ...Array.from({ length: Math.ceil(single.length / perSlide) }, (_, i) => single.slice(i * perSlide, (i + 1) * perSlide))];
+    for (const set of sets.sort((a, b) => b[0].live - a[0].live || a[0].from.localeCompare(b[0].from)))
+      slides.push({ key: `${gid}:${set[0].dex}`, accent, accent2, bg, html: set.map(e => e.rows ? groupCard(e) : card(e)).join("") });
   }
   for (const r of upcomingReleases())
     slides.push({ key: `release:${r.name}`, accent: r.accent, accent2: r.accent2, look: r.look, html: releaseCard(r) });

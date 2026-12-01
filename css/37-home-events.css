@@ -110,6 +110,21 @@ html[data-hero-slides] #homeView .hero:not(.ready) {
 .ev-code svg { flex: none; width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .ev-got { border-style: solid; border-color: rgba(43, 214, 123, .6); color: #b8f5d2; letter-spacing: .02em; font-family: inherit; }
 
+/* An event for many Pokémon (EVENT_GROUPS): the logo instead of a sprite, and below it a row of
+   small shiny sprites per day, each a button that opens the Pokémon. */
+.ev-logo { filter: drop-shadow(0 6px 12px rgba(0, 0, 0, .5)); }
+.ev-group { flex-wrap: wrap; min-width: 0; }
+.ev-group .ev-name { overflow-wrap: anywhere; }
+.ev-rows { flex-basis: 100%; min-width: 0; display: grid; gap: 4px; margin-top: 4px; }
+.ev-row { display: flex; align-items: center; gap: 2px; min-width: 0; padding: 3px 6px; border-radius: 10px; background: rgba(0, 0, 0, .24);
+  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.ev-row em { flex: none; width: 46px; font: 700 9.5px/1 var(--mono); font-style: normal; letter-spacing: .04em; text-transform: uppercase; color: rgba(255, 255, 255, .7); }
+.ev-row button { position: relative; flex: 0 1 34px; min-width: 0; height: 34px; padding: 0; border: 0; border-radius: 8px; background: none; cursor: pointer; }
+.ev-row button img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .5)); transition: transform .2s; }
+.ev-row button:hover img { transform: translateY(-2px) scale(1.08); }
+.ev-row button:focus-visible { outline: 2px solid #fff; }
+.ev-row button.got::after { content: "✓"; position: absolute; right: 0; bottom: 0; font: 800 9px/1 sans-serif; color: #2bd67b; text-shadow: 0 0 3px #000; }
+
 @media (max-width: 900px) {
   .up-next.events { width: 100%; flex: 1; }
   .ev-slide { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
@@ -118,7 +133,8 @@ html[data-hero-slides] #homeView .hero:not(.ready) {
   /* Phones: the old compact hero, the ring with the slides beside it. One event per slide, laid
      out small: sprite and name side by side, the code below; the date line is left out. */
   .up-next.events { flex: 1; min-width: 0; width: auto; }
-  .ev-slide { grid-template-columns: 1fr; }
+  .ev-slides, .ev-slide { min-width: 0; }
+  .ev-slide { grid-template-columns: minmax(0, 1fr); }
   .ev-card { align-items: flex-start; flex-wrap: wrap; gap: 2px 8px; padding: 0; }
   .ev-art { width: 64px; height: 64px; }
   .ev-art i:nth-child(2) { font-size: 12px; left: 0; top: 4px; }
@@ -131,10 +147,15 @@ html[data-hero-slides] #homeView .hero:not(.ready) {
   .ev-event { display: block; font-size: 11px; line-height: 1.25; color: rgba(255, 255, 255, .72); }
   .ev-code, .ev-got { flex-basis: 100%; justify-content: center; margin-top: 4px; padding: 6px 6px; font-size: 10.5px; letter-spacing: .03em; }
   .ev-code svg { width: 12px; height: 12px; }
+  .ev-rows { gap: 3px; margin-top: 6px; }
+  .ev-row { gap: 0; padding: 2px 4px; }
+  .ev-row em { width: 40px; font-size: 8.5px; }
+  .ev-group .ev-art { width: 72px; }
+  .ev-row button { flex-basis: 28px; height: 28px; }
   .ev-dots { margin-top: 4px; }
   .ev-dots button { width: 30px; height: 26px; }
 }
-@media (hover: none) { .ev-card:hover .ev-art { transform: none; } }
+@media (hover: none) { .ev-card:hover .ev-art, .ev-row button:hover img { transform: none; } }
 
 /* A new game's release countdown: logos (or the name), then the days to go. */
 .ev-release { flex-direction: column; align-items: flex-start; gap: 6px; padding: 8px 0 6px; }
