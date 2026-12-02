@@ -93,6 +93,11 @@ const GAME_EVENTS = {
     // Serebii GO Max Battle Day page (maxbattleday/gigantamaxinteleonday.shtml): Gigantamax Inteleon Day, Dec 5 2026,
     // new Shiny (Gigantamax) Inteleon; times from Leek Duck (events/gigantamax-inteleon-max-battle-day-2026): 14:00 – 17:00 local time.
     818: { how: "Shiny debut on Max Battle Day", event: "Gigantamax Inteleon Day", from: "2026-12-05 14:00", until: "2026-12-05 17:00" },
+    // Serebii GO event page (winterholiday2026.shtml): Winter Holiday 2026, Dec 22 – 28 2026, new Shiny Rolycoly,
+    // Carkol & Coalossal; times from Leek Duck (events/winter-holiday-2026): Dec 22 10:00 – Dec 28 20:00 local time.
+    837: { how: "Shiny debut in Winter Holiday", event: "Winter Holiday", from: "2026-12-22 10:00", until: "2026-12-28 20:00" },
+    838: { how: "Shiny debut in Winter Holiday", event: "Winter Holiday", from: "2026-12-22 10:00", until: "2026-12-28 20:00" },
+    839: { how: "Shiny debut in Winter Holiday", event: "Winter Holiday", from: "2026-12-22 10:00", until: "2026-12-28 20:00" },
   },
 };
 // Events for many Pokémon at once (e.g. a recap Community Day): ONE hero card with the event's
