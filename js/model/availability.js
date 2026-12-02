@@ -90,6 +90,9 @@ const GAME_EVENTS = {
     // Serebii GO event page (tropicalparadise.shtml): Tropical Paradise, Dec 1 – 7 2026, new Shiny Pyukumuku;
     // times from Leek Duck (events/tropical-paradise-2026): Dec 1 10:00 – Dec 7 20:00 local time.
     771: { how: "Shiny debut in Tropical Paradise", event: "Tropical Paradise", from: "2026-12-01 10:00", until: "2026-12-07 20:00" },
+    // Serebii GO Max Battle Day page (maxbattleday/gigantamaxinteleonday.shtml): Gigantamax Inteleon Day, Dec 5 2026,
+    // new Shiny (Gigantamax) Inteleon; times from Leek Duck (events/gigantamax-inteleon-max-battle-day-2026): 14:00 – 17:00 local time.
+    818: { how: "Shiny debut on Max Battle Day", event: "Gigantamax Inteleon Day", from: "2026-12-05 14:00", until: "2026-12-05 17:00" },
   },
 };
 // Events for many Pokémon at once (e.g. a recap Community Day): ONE hero card with the event's
