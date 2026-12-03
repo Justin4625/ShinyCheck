@@ -96,6 +96,9 @@ const GAME_EVENTS = {
     // Serebii GO event page (winterholiday2026.shtml): Winter Holiday 2026, Dec 22 – 28 2026, new Shiny Rolycoly
     // (in 1 Star Raids; Shiny Carkol & Coalossal only by evolving, left out); times from Leek Duck (events/winter-holiday-2026): Dec 22 10:00 – Dec 28 20:00 local time.
     837: { how: "Shiny debut in Winter Holiday", event: "Winter Holiday", from: "2026-12-22 10:00", until: "2026-12-28 20:00" },
+    // Serebii front page news (Dec 3 2026, links pokemongo/hatchday.shtml): Chingling Hatch Day, Dec 26 2026, increased
+    // chance of Shiny Chingling; times from Leek Duck (events/chingling-hatch-day-2026): 11:00 – 17:00 local time.
+    433: { how: "Hatch Day", event: "Chingling Hatch Day", boosted: true, from: "2026-12-26 11:00", until: "2026-12-26 17:00" },
   },
 };
 // Events for many Pokémon at once (e.g. a recap Community Day): ONE hero card with the event's
