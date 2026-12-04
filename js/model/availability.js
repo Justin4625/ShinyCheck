@@ -76,6 +76,7 @@ const GAME_LOCKS = {
 // A local start/end time can follow the date ("2026-12-01 10:00"): Pokémon GO events start and end
 // at the same local time everywhere (dates from Serebii first, times from Leek Duck). `event` is the
 // name of the in-game event it comes with (GO), shown on phones, where the `how` line is left out.
+// `form` names the form that debuts when it isn't the plain one ("Gigantamax" → "Shiny Gigantamax Inteleon").
 // `boosted: true` marks an event that only raises the shiny odds (outbreaks, raids, Community Day…)
 // instead of handing out the shiny: its card gets a "Boosted odds" label, on phones too.
 const GAME_EVENTS = {
@@ -91,8 +92,8 @@ const GAME_EVENTS = {
     // times from Leek Duck (events/tropical-paradise-2026): Dec 1 10:00 – Dec 7 20:00 local time.
     771: { how: "Shiny debut in Tropical Paradise", event: "Tropical Paradise", from: "2026-12-01 10:00", until: "2026-12-07 20:00" },
     // Serebii GO Max Battle Day page (maxbattleday/gigantamaxinteleonday.shtml): Gigantamax Inteleon Day, Dec 5 2026,
-    // new Shiny (Gigantamax) Inteleon; times from Leek Duck (events/gigantamax-inteleon-max-battle-day-2026): 14:00 – 17:00 local time.
-    818: { how: "Shiny debut on Max Battle Day", event: "Gigantamax Inteleon Day", from: "2026-12-05 14:00", until: "2026-12-05 17:00" },
+    // new Shiny Gigantamax Inteleon (its "New Shiny" table shows the Gigantamax sprite; plain Shiny Inteleon was out already); times from Leek Duck (events/gigantamax-inteleon-max-battle-day-2026): 14:00 – 17:00 local time.
+    818: { form: "Gigantamax", how: "Shiny debut on Max Battle Day", event: "Gigantamax Inteleon Day", from: "2026-12-05 14:00", until: "2026-12-05 17:00" },
     // Serebii GO event page (winterholiday2026.shtml): Winter Holiday 2026, Dec 22 – 28 2026, new Shiny Rolycoly
     // (in 1 Star Raids; Shiny Carkol & Coalossal only by evolving, left out); times from Leek Duck (events/winter-holiday-2026): Dec 22 10:00 – Dec 28 20:00 local time.
     837: { how: "Shiny debut in Winter Holiday", event: "Winter Holiday", from: "2026-12-22 10:00", until: "2026-12-28 20:00" },

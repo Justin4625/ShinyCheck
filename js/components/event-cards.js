@@ -2,7 +2,6 @@
 // model/availability.js) with sprite (or, for an event with many Pokémon, its logo and their sprites), game, dates and serial code (and a "Boosted odds" label
 // when the shiny isn't guaranteed, only more likely), grouped per game, and new games
 // counting down to their release (model/releases.js). js/components/event-slides.js shows them.
-import { has } from "../core/collection.js";
 import { esc } from "../core/util.js";
 import { activeEvents } from "../model/availability.js";
 import { mons } from "../model/dex.js";
@@ -18,20 +17,19 @@ const dates = e => e.live ? (e.until ? `Until ${e.untilLabel}` : `Since ${e.from
 const card = e => {
   const g = GAME_INFO[e.gid], m = monFor(e.dex);
   if (!m) return "";
-  // The code always shows, also when you have the shiny already; without a code, a check mark.
-  const got = has(m);
-  return `<div class="ev-card ${e.live ? "live" : "soon"} ${got ? "got" : ""}" style="--accent:${g.accent};--accent2:${g.accent2}">
-    <button class="ev-open" data-jump="${m.id}" aria-label="Open Shiny ${esc(m.name)}"></button>
+  // The code always shows, also when you have the shiny already (owner's choice: no "in your collection" note).
+  const name = e.form ? `${e.form} ${m.name}` : m.name;
+  return `<div class="ev-card ${e.live ? "live" : "soon"}" style="--accent:${g.accent};--accent2:${g.accent2}">
+    <button class="ev-open" data-jump="${m.id}" aria-label="Open Shiny ${esc(name)}"></button>
     <span class="ev-art" aria-hidden="true"><img class="ev-sprite" src="${m.sprite}" alt=""><i>✦</i><i>✦</i><i>✦</i></span>
     <div class="ev-body">
       <span class="ev-when"><i aria-hidden="true"></i>${when(e)}</span>
-      <b class="ev-name">Shiny ${esc(m.name)}</b>
+      <b class="ev-name">Shiny ${esc(name)}</b>
       ${e.boosted ? `<span class="ev-boost" title="Boosted shiny odds: the shiny isn't guaranteed">Boosted odds</span>` : ""}
       <span class="ev-game">${esc(g.name)}</span>
       ${e.event ? `<span class="ev-event">${esc(e.event)}</span>` : ""}
       <span class="ev-how">${esc(e.how)} · ${dates(e)}</span>
-      ${e.code ? `<span class="ev-code" title="Code for Mystery Gift"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"/></svg>${esc(e.code)}</span>`
-        : got ? `<span class="ev-got">✓ In your collection</span>` : ""}
+      ${e.code ? `<span class="ev-code" title="Code for Mystery Gift"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"/></svg>${esc(e.code)}</span>` : ""}
     </div>
   </div>`;
 };
@@ -41,7 +39,7 @@ const card = e => {
 const groupCard = e => {
   const g = GAME_INFO[e.gid];
   const rows = Object.entries(e.rows).map(([label, dexes]) => `<span class="ev-row"><em>${esc(label)}</em>${dexes.map(monFor).filter(Boolean)
-    .map(m => `<button data-jump="${m.id}" title="Shiny ${esc(m.name)}" class="${has(m) ? "got" : ""}"><img src="${m.sprite}" alt="Shiny ${esc(m.name)}"></button>`).join("")}</span>`).join("");
+    .map(m => `<button data-jump="${m.id}" title="Shiny ${esc(m.name)}"><img src="${m.sprite}" alt="Shiny ${esc(m.name)}"></button>`).join("")}</span>`).join("");
   return `<div class="ev-card ev-group ${e.live ? "live" : "soon"}" style="--accent:${g.accent};--accent2:${g.accent2}">
     <span class="ev-art" aria-hidden="true"><img class="ev-sprite ev-logo" src="${e.logo}" alt=""><i>✦</i><i>✦</i><i>✦</i></span>
     <div class="ev-body">
