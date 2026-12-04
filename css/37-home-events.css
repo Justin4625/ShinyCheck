@@ -47,20 +47,28 @@ html[data-hero-slides] #homeView .hero:not(.ready) {
 }
 .hero.ev-themed .hero-glow { display: none; }
 .hero.ev-themed .hero-text, .hero.ev-themed .hero-side { z-index: 1; }
-/* Clear glass over the event background: the stat tiles and the ring's disc let it show through,
-   lightly blurred, with a light top edge; a soft text shadow keeps the numbers readable. */
-.hero.ev-themed .stat, .hero.ev-themed .ring::before {
+/* Clear glass over the event background: the stat tiles and the ring's track let it show through,
+   lightly blurred, with a light edge; a soft text shadow keeps the numbers readable. The track is a
+   masked layer behind the SVG (an SVG stroke can't blur what's behind it), the same size as the old one. */
+.hero.ev-themed .stat {
   background: linear-gradient(160deg, rgba(255, 255, 255, .09), rgba(255, 255, 255, .01) 60%);
   border: 1px solid rgba(255, 255, 255, .2);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), 0 8px 24px rgba(0, 0, 0, .14);
   -webkit-backdrop-filter: blur(3px) saturate(1.2); backdrop-filter: blur(3px) saturate(1.2);
 }
 .hero.ev-themed .stat b, .hero.ev-themed .stat span, .hero.ev-themed .ring-label { text-shadow: 0 1px 6px rgba(0, 0, 0, .45); }
-.hero.ev-themed .stat span { color: rgba(255, 255, 255, .85); }
-.hero.ev-themed .ring::before { content: ""; position: absolute; inset: 0; border-radius: 50%; }
+.hero.ev-themed .stat span, .hero.ev-themed .ring-label span { color: rgba(255, 255, 255, .85); }
+/* Track: r 52, stroke 9 in a 120 box → 47.5 to 56.5 of the 60 radius (79.2% – 94.2%). */
+.hero.ev-themed .ring::before {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: radial-gradient(circle closest-side, transparent 79.2%, rgba(255, 255, 255, .28) 79.2% 80.4%,
+    rgba(255, 255, 255, .07) 80.4% 93%, rgba(255, 255, 255, .28) 93% 94.2%, transparent 94.2%);
+  -webkit-backdrop-filter: blur(3px) saturate(1.2); backdrop-filter: blur(3px) saturate(1.2);
+  --track: radial-gradient(circle closest-side, transparent 79%, #000 79.2% 94.2%, transparent 94.4%);
+  -webkit-mask: var(--track); mask: var(--track);
+}
 .hero.ev-themed .ring svg { position: relative; }
-.hero.ev-themed .ring .track { stroke: rgba(255, 255, 255, .14); }
-.hero.ev-themed .ring-label span { color: rgba(255, 255, 255, .85); }
+.hero.ev-themed .ring .track { stroke: transparent; }
 
 .up-next.events { width: 280px; }
 .ev-list { display: block; }

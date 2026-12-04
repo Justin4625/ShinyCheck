@@ -54,7 +54,7 @@ How features work lives in the code, README and git log. This file keeps only wh
 - Moved-in species a game can't catch (Mew in SV) stay off that game's page: not needed (Nov 2026).
 - Hunt Deck mark picker, Hisui region, Change Pokémon and Move to game get no What's new/push (Nov 2026).
 - Ball, gender and nature are private like the nickname (owner's choice, Nov 2026): never in posts, the public collection or the share card. In the Hunt Deck they sit with the nickname in their own Shiny details card under Hunt method (not inside it).
-- Event cards in the hero never say you already have the shiny (no "In your collection" note, no check marks on group sprites; Dec 2026). On event backgrounds the hero's stat tiles and ring are clear glass (see-through, lightly blurred, still readable). The GO night map's PokéStop keeps its size, with only a faint glow.
+- Event cards in the hero never say you already have the shiny (no "In your collection" note, no check marks on group sprites; Dec 2026). On event backgrounds the hero's stat tiles and the ring's track (same size as the old ring, no disc) are clear glass (see-through, lightly blurred, still readable). The GO night map's PokéStop keeps its size, without any glow.
 - Admin photo upload uses a crop dialog. Radar chain Reset only in the Hunt Deck, not the pop-out.
 
 ## Open ideas
