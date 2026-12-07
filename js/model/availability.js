@@ -100,6 +100,11 @@ const GAME_EVENTS = {
     // Serebii front page news (Dec 3 2026, links pokemongo/hatchday.shtml): Chingling Hatch Day, Dec 26 2026, increased
     // chance of Shiny Chingling; times from Leek Duck (events/chingling-hatch-day-2026): 11:00 – 17:00 local time.
     433: { how: "Hatch Day", event: "Chingling Hatch Day", boosted: true, from: "2026-12-26 11:00", until: "2026-12-26 17:00" },
+    // Serebii GO event page (newyear's2027.shtml): New Year's 2027, Dec 29 2026 – Jan 4 2027, increased Shiny chance
+    // for Aipom, Abra & Popplio; times from Leek Duck (events/new-years-2027): Dec 29 10:00 – Jan 4 20:00 local time.
+    63: { how: "During New Year's 2027", event: "New Year's 2027", boosted: true, from: "2026-12-29 10:00", until: "2027-01-04 20:00" },
+    190: { how: "During New Year's 2027", event: "New Year's 2027", boosted: true, from: "2026-12-29 10:00", until: "2027-01-04 20:00" },
+    728: { how: "During New Year's 2027", event: "New Year's 2027", boosted: true, from: "2026-12-29 10:00", until: "2027-01-04 20:00" },
   },
 };
 // Events for many Pokémon at once (e.g. a recap Community Day): ONE hero card with the event's
