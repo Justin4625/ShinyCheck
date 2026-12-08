@@ -671,6 +671,36 @@ step("dex entry: Mystery Gift and traded", async () => {
   for (let i = 0; i < 2; i++) { await click(".en-row", 300); await click(".en-edit [data-delete]"); await click(".en-edit [data-delete]", 400); }
   await key("Escape");
 });
+step("dex entry: add a Pokémon GO shiny", async () => {
+  await openEntry("vivillon");
+  for (const [w, h] of [[360, 780], [390, 844], [414, 896], [600, 900], [1280, 900]]) {
+    await size(w, h, w < 500);
+    await js(`document.querySelector(".en-add-btns").scrollIntoView({ block: "center" })`, 150);
+    expect(await js(`[...document.querySelectorAll(".en-add-btns .en-add-btn")].every(b => b.scrollWidth <= b.clientWidth && b.getBoundingClientRect().height >= 40)`), `Both add buttons fit at ${w}px`);
+    await capture(`entry add buttons ${w}`);
+  }
+  await click("[data-add-go]", 300);
+  expect(await js(`!document.querySelector(".en-add-form .game-pick") && !document.querySelector(".en-add-form .tf") && !document.querySelector(".en-add-form [data-how]") && !!document.querySelector(".en-add-form [data-go-how]") && document.querySelector('.en-add-form [name="game"]:checked').value === "pogo"`), "The GO form has GO picked and GO's own ways, no game list, encounters or time");
+  expect(await js(`document.querySelector('.en-add-form [data-go-how="wild"]').classList.contains("on")`), "The GO form starts at Wild");
+  await click('.en-add-form [data-go-how="raid"]', 200);
+  for (const [w, h] of [[360, 780], [390, 844], [414, 896]]) {
+    await size(w, h, true);
+    await js(`document.querySelector(".en-add-form").scrollIntoView({ block: "start" })`, 150);
+    expect(await js(`document.querySelector(".en-add-form").scrollWidth <= document.querySelector(".en-add-form").clientWidth`), `The GO form fits at ${w}px`);
+    await capture(`entry add go ${w}`);
+  }
+  await size(1280, 900, false);
+  await capture("entry add go desktop");
+  await click("[data-add-save]", 500);
+  const sk = `"pogo:" + DEX.find(m => m.key === "vivillon").id`;
+  const s = await js(`JSON.parse(localStorage.getItem("shinycheck-v3-shinies"))[${sk}].at(-1)`);
+  expect(s.count === 0 && s.time === 0 && s.odds === null && s.method === "Raid" && s.manual, "A GO shiny saves how you got it, without encounters, time or odds: " + JSON.stringify(s));
+  await click("[data-add-open]", 300);
+  expect(await js(`!document.querySelector('.en-add-form .gp-tile input[value="pogo"]')`), "Manually no longer lists Pokémon GO");
+  await click("[data-add-cancel]", 300);
+  await click(".en-row", 300); await click(".en-edit [data-delete]"); await click(".en-edit [data-delete]", 400);
+  await key("Escape");
+});
 step("dex entry: not tracked, move between games", async () => {
   await openEntry("mew");
   await click(".en-row", 300);

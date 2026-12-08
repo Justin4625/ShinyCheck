@@ -32,6 +32,7 @@ import { markOf } from "../model/marks.js";
 import { ballOf } from "../model/balls.js";
 import { shinyGender } from "../model/gender.js";
 import { natureOf } from "../model/natures.js";
+import { goHowHtml, goHowLabel } from "../components/go-how.js";
 import { obtainedHtml, obtainedLabel, showObtained } from "../components/obtained-picker.js";
 import { canMove } from "../model/transfers.js";
 import { renderHomeStats } from "../pages/home.js";
@@ -46,6 +47,11 @@ let viewAlt = "", altsAll = false;
 let addSetup = null;
 // "How you got it" for Add a shiny: hunted, Mystery Gift or traded (components/obtained-picker.js).
 let addHow = "hunted";
+// "Add a Pokémon GO shiny": its own short form with GO already picked (GO isn't in the Manually list).
+// GO keeps no encounters or hunt time, so the form leaves those out and saves them as 0 ("—");
+// instead it asks how you got it (components/go-how.js), saved as the method.
+let addGo = false, goHow = "wild";
+const GO = "pogo";
 const addSetupFor = g => startSetup(g, entryMon.dex, { ...defaultSetup(g), ...((prefs[g] || {}).setup || {}) });
 function paintAddSetup(g) {
   const box = $("#enSetup");
@@ -205,17 +211,21 @@ export function paintEntry() {
       </li>`;
   }).join("") : `<li class="log-empty">No shinies of ${esc(m.name)} yet. Start a hunt below or add one manually ✦</li>`;
 
-  const addGames = LOG_GAMES.filter(g => GAME_INFO[g].logOnly || m.games[g]);
+  const canGo = LOG_GAMES.includes(GO);
+  const addGames = LOG_GAMES.filter(g => g !== GO && (GAME_INFO[g].logOnly || m.games[g]));
   // Shinies that only exist as Pokémon HOME gifts start with HOME selected.
   // Otherwise the newest main-series game this form is in.
   const newest = addGames.filter(g => !GAME_INFO[g].logOnly).sort((x, y) => GAME_INFO[y].released.localeCompare(GAME_INFO[x].released))[0];
   const preset = (EVENT_ONLY[+m.dex] || "").includes("Pokémon HOME gift") ? "home" : newest || addGames[0];
-  if (adding && !addSetup) addSetup = addSetupFor(preset);
+  const addGame = addGo ? GO : preset;
+  if (adding && !addSetup) addSetup = addSetupFor(addGame);
   const now = new Date(), nowLocal = new Date(now - now.getTimezoneOffset() * 6e4).toISOString().slice(0, 16);
-  $("#enAdd").innerHTML = adding ? `<div class="en-add-form">
-        <div class="wide">${gamePicker(addGames, preset)}</div>
+  const goTag = `<div class="wide en-go-head" style="--accent:${GAME_INFO[GO].accent};--accent2:${GAME_INFO[GO].accent2}">
+          <input type="radio" name="game" value="${GO}" checked hidden><span class="gp-bar"></span><b>${esc(GAME_INFO[GO].name)}</b></div>`;
+  $("#enAdd").innerHTML = adding ? `<div class="en-add-form${addGo ? " en-add-go" : ""}">
+        ${addGo ? goTag + goHowHtml(goHow) : `<div class="wide">${gamePicker(addGames, preset)}</div>
         ${obtainedHtml(addHow)}
-        ${trackedFields(0, 0)}
+        ${trackedFields(0, 0)}`}
         <div class="wide en-setup" id="enSetup"></div>
         <label class="wide"><span data-ts-label>Caught on</span><input type="datetime-local" name="ts" value="${nowLocal}"></label>
         ${alts.length ? `<div class="wide en-fp"><span>Form</span>${formPicker(m, viewAlt)}</div>` : ""}
@@ -227,8 +237,10 @@ export function paintEntry() {
           <button class="dr-danger en-cancel" data-add-cancel>Cancel</button>
         </div>
       </div>`
-    : `<button class="en-add-btn" data-add-open><span>+</span> Add a shiny${altOf(m, viewAlt) ? ` ${esc(altOf(m, viewAlt).n)}` : " manually"}</button>`;
-  if (adding) { paintAddSetup(preset); paintAddMark(preset); showObtained($("#enAdd .en-add-form"), addHow); }
+    : `<span class="dr-label">Add a shiny${altOf(m, viewAlt) ? ` · ${esc(altOf(m, viewAlt).n)}` : ""}</span>
+      <div class="en-add-btns"><button class="en-add-btn" data-add-open aria-label="Add a shiny manually"><span>+</span> Manually</button>
+        ${canGo ? `<button class="en-add-btn en-add-go-btn" data-add-go aria-label="Add a Pokémon GO shiny" style="--accent:${GAME_INFO[GO].accent};--accent2:${GAME_INFO[GO].accent2}"><img src="${GAME_INFO[GO].logo}" alt="">${esc(GAME_INFO[GO].name)}</button>` : ""}</div>`;
+  if (adding) { paintAddSetup(addGame); paintAddMark(addGame); showObtained($("#enAdd .en-add-form"), addHow); }
 
   const games = [...GAMES].reverse().filter(gid => m.games[gid]);  // newest game first
   $("#enGames").innerHTML = games.length
@@ -275,8 +287,9 @@ export function init() {
 
   en.root.addEventListener("click", e => {
     if (e.target.closest("[data-eclose]")) return closeEntry();
-    if (e.target.closest("[data-add-open]")) { adding = true; addSetup = null; addHow = "hunted"; editing = null; return paintEntry(); }
-    if (e.target.closest("[data-add-cancel]")) { adding = false; viewAlt = ""; return paintEntry(); }
+    const openAdd = e.target.closest("[data-add-open], [data-add-go]");
+    if (openAdd) { adding = true; addGo = openAdd.hasAttribute("data-add-go"); goHow = "wild"; addSetup = null; addHow = "hunted"; editing = null; return paintEntry(); }
+    if (e.target.closest("[data-add-cancel]")) { adding = false; addGo = false; viewAlt = ""; return paintEntry(); }
     if (e.target.closest("[data-alts-all]")) { altsAll = true; return paintEntry(); }
     const altView = e.target.closest("[data-alt-view]");
     if (altView) {
@@ -286,6 +299,13 @@ export function init() {
       hero.classList.remove("pop");
       void hero.offsetWidth;
       hero.classList.add("pop");
+      return;
+    }
+    const goBtn = e.target.closest(".en-add-form [data-go-how]");
+    if (goBtn) {
+      goHow = goBtn.dataset.goHow;
+      for (const b of goBtn.parentNode.children) { b.classList.toggle("on", b === goBtn); b.setAttribute("aria-pressed", b === goBtn); }
+      $("#enAdd [data-ts-label]").textContent = goHow === "trade" ? "Received on" : "Caught on";
       return;
     }
     const howBtn = e.target.closest(".en-add-form [data-how]");
@@ -301,7 +321,8 @@ export function init() {
       const f = addBtn.closest(".en-add-form"), val = n => f.querySelector(`[name="${n}"]:not([type="radio"]), [name="${n}"]:checked`).value;
       const g = val("game"), ts = new Date(val("ts")).getTime();
       const k = hk(g, entryMon.id), alt = f.querySelector('[name="alt"]') ? f.querySelector('[name="alt"]').value : "";
-      const how = addHow === "hunted"
+      const how = g === GO ? { count: 0, time: 0, odds: null, method: goHowLabel(goHow) }
+        : addHow === "hunted"
         ? { ...readTracked(f), ...(GAME_INFO[g].noOdds || !HUNT_SETUP[g] ? { odds: null } : { odds: evalSetup(g, addSetup).odds, method: evalSetup(g, addSetup).label }) }
         : { count: 0, time: 0, odds: null, method: obtainedLabel(addHow) };
       (shinies[k] = shinies[k] || []).push(markPost({ ...how, ...(alt ? { alt } : {}), ts: isNaN(ts) ? Date.now() : ts, manual: true }, { manual: true }));
@@ -309,6 +330,7 @@ export function init() {
       shinies[k].sort((x, y) => x.ts - y.ts);
       saveShinies();
       adding = false;
+      addGo = false;
       viewAlt = "";
       const r = addBtn.getBoundingClientRect();
       paintEntry();

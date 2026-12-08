@@ -11,6 +11,19 @@
 //           or "filter" (the Shiny Dex with Filter & sort open)
 window.UPDATES = [
   {
+    id: "go-add-2026-12",
+    date: "2026-12-08",
+    title: "Add a Pokémon GO shiny",
+    text: "Every Dex Entry now has a Pokémon GO button next to Manually under Add a shiny. It skips encounters and hunt time, since GO doesn't keep those, and asks how you got the shiny instead.",
+    steps: [
+      "Open a Pokémon's **Dex Entry** and tap **Pokémon GO** under Add a shiny.",
+      "Pick how you got it: **Wild**, **Raid**, **Max Battle**, **Egg**, **Research**, **GO Battle League**, **Team GO Rocket** or **Traded**.",
+      "Set the date and, if you like, the form, gender and nickname.",
+      "Tap **Add** and the shiny counts toward Pokémon GO in ShinyCheck.",
+    ],
+    action: { label: "Try it on Bulbasaur", go: "entry:bulbasaur" },
+  },
+  {
     id: "shiny-details-2026-11",
     date: "2026-11-16",
     title: "Ball, gender and nature",
@@ -27,7 +40,7 @@ window.UPDATES = [
     title: "Mystery Gift and traded shinies",
     text: "When you add a shiny by hand, you can now log it as a Mystery Gift or a trade, without encounters or odds.",
     steps: [
-      "Open a Pokémon's **Dex Entry** and tap **Add a shiny manually**.",
+      "Open a Pokémon's **Dex Entry** and tap **Manually** under Add a shiny.",
       "Under **How you got it**, pick **Mystery Gift** or **Traded**. Encounters, hunt time and hunt method go away.",
       "Your shiny log shows how you got it instead of the odds.",
     ],
@@ -64,7 +77,7 @@ window.UPDATES = [
     title: "Marks & nicknames",
     text: "You can now add the mark your shiny had in Sword & Shield or Scarlet & Violet. It shows on your post in the feed, on your profile and on the share card. You can also give each shiny a nickname, which only you can see.",
     steps: [
-      "Open a Pokémon's **Dex Entry** and tap a shiny in the log (or **Add a shiny manually**).",
+      "Open a Pokémon's **Dex Entry** and tap a shiny in the log (or **Manually** under Add a shiny).",
       "Pick its **Mark**. The list shows the marks of that game, with their titles like “the Recluse”.",
       "Type a **Nickname** if you like. It stays private: it never shows on the feed, your profile or the share card.",
     ],

@@ -6,7 +6,7 @@
 // - Fonts and the Firebase SDK: served from the cache, refreshed in the background.
 // Firestore, sign-in and other API calls are never touched (Firestore keeps its own offline copy).
 // Also shows push notifications (update news) and opens the app when one is tapped.
-const VERSION = "20261207201646"; // stamped by scripts/bump-version.sh on every commit
+const VERSION = "20261208135359"; // stamped by scripts/bump-version.sh on every commit
 const SHELL = `shinycheck-shell-${VERSION}`;
 const RUNTIME = "shinycheck-runtime-v2"; // raise to drop saved sprites/icons (v2: sharper 256px sprites)
 const CORE = [
@@ -53,6 +53,7 @@ const CORE = [
   `css/38-release-looks.css?v=${VERSION}`,
   `css/39-shiny-details.css?v=${VERSION}`,
   `css/40-event-looks.css?v=${VERSION}`,
+  `css/41-go-add.css?v=${VERSION}`,
   `data/evolutions.js?v=${VERSION}`,
   `data/forms.js?v=${VERSION}`,
   `data/pokedex.js?v=${VERSION}`,
@@ -67,6 +68,7 @@ const CORE = [
   `js/components/event-slides.js?v=${VERSION}`,
   `js/components/form-picker.js?v=${VERSION}`,
   `js/components/game-picker.js?v=${VERSION}`,
+  `js/components/go-how.js?v=${VERSION}`,
   `js/components/hunt-setup.js?v=${VERSION}`,
   `js/components/icons.js?v=${VERSION}`,
   `js/components/mark-picker.js?v=${VERSION}`,

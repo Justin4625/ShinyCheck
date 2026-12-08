@@ -1,0 +1,24 @@
+/* "Add a Pokémon GO shiny" in Dex Entry (features/dex-entry.js): a second add button next to the manual one,
+   and the short form with GO already picked (no encounters or hunt time, a GO "How you got it" instead). */
+/* Under an "Add a shiny" label: "+ Manually" and "Pokémon GO" side by side on every width, labels on one line. */
+.en-add > .dr-label { display: block; margin-bottom: 8px; }
+.en-add-btns { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; }
+.en-add-btns .en-add-btn { min-width: 0; white-space: nowrap; padding: 0 10px; }
+.en-add-go-btn {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(100deg, color-mix(in srgb, var(--accent) 16%, var(--surface)), color-mix(in srgb, var(--accent2) 16%, var(--surface))) padding-box,
+    linear-gradient(100deg, var(--accent), var(--accent2)) border-box;
+}
+.en-add-go-btn img { height: 22px; width: auto; flex: none; }
+.en-add-go-btn:hover {
+  background:
+    linear-gradient(100deg, color-mix(in srgb, var(--accent) 26%, var(--surface)), color-mix(in srgb, var(--accent2) 26%, var(--surface))) padding-box,
+    linear-gradient(100deg, var(--accent), var(--accent2)) border-box;
+}
+.en-go-head {
+  position: relative; overflow: hidden; display: flex; align-items: center; min-height: 44px; padding: 0 14px 0 18px;
+  border-radius: 12px; border: 1px solid var(--border); background: var(--surface-2); font-size: 14px;
+}
+.en-go-head .gp-bar { position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: linear-gradient(var(--accent), var(--accent2)); }
+.en-go-head b { font-weight: 750; }
