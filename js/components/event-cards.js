@@ -11,8 +11,11 @@ import { upcomingReleases } from "../model/releases.js";
 const monFor = dex => mons.find(m => +m.dex === dex && !m.variant) || mons.find(m => +m.dex === dex);
 const when = e => e.live
   ? e.until ? `Live · ${e.days ? `${e.days} day${e.days === 1 ? "" : "s"} left` : e.untilTime ? `until ${e.untilTime}` : "last day"}` : "Live now"
+  : waiting(e) ? "Code coming soon"
   : e.days <= 0 ? `Starts at ${e.fromTime}` : e.days === 1 ? "Starts tomorrow" : `Starts in ${e.days} days`;
-const dates = e => e.live ? (e.until ? `Until ${e.untilLabel}` : `Since ${e.fromLabel}`) : `${e.fromLabel}${e.until ? ` – ${e.untilLabel}` : ""}`;
+// A Mystery Gift past its start date without a code yet (codeSoon) shows only its end date.
+const waiting = e => e.codeSoon && e.days <= 0;
+const dates = e => e.live || waiting(e) ? (e.until ? `Until ${e.untilLabel}` : `Since ${e.fromLabel}`) : `${e.fromLabel}${e.until ? ` – ${e.untilLabel}` : ""}`;
 
 const card = e => {
   const g = GAME_INFO[e.gid], m = monFor(e.dex);

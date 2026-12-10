@@ -79,13 +79,15 @@ const GAME_LOCKS = {
 // `form` names the form that debuts when it isn't the plain one ("Gigantamax" → "Shiny Gigantamax Inteleon").
 // `boosted: true` marks an event that only raises the shiny odds (outbreaks, raids, Community Day…)
 // instead of handing out the shiny: its card gets a "Boosted odds" label, on phones too.
+// `codeSoon: true` marks a Mystery Gift whose code isn't out yet: it isn't live until the code is
+// added (then drop the flag), and its card says the code is coming instead of a start time.
 const GAME_EVENTS = {
   lza: {
     // Serebii serial-code page: code CELEBRATE30TH, Nov 12 2026 – Jan 7 2027.
     716: { how: "Mystery Gift", code: "CELEBRATE30TH", from: "2026-11-12", until: "2027-01-07" },
     // The Pokémon Company's announcement and Serebii's news (Nov 12, 2026): Dec 10 2026 – Feb 4 2027;
-    // no code published yet.
-    717: { how: "Mystery Gift", from: "2026-12-10", until: "2027-02-04" },
+    // no code published yet, so it isn't shown as live (codeSoon).
+    717: { how: "Mystery Gift", codeSoon: true, from: "2026-12-10", until: "2027-02-04" },
   },
   pogo: {
     // Serebii GO event page (tropicalparadise.shtml): Tropical Paradise, Dec 1 – 7 2026, new Shiny Pyukumuku;
@@ -125,11 +127,12 @@ const today = () => localToday();
 // "YYYY-MM-DD HH:MM" → that moment on this device's clock; a date alone starts at 0:00, or for an
 // end date runs through 23:59:59.
 const at = (s, end) => new Date(`${s.slice(0, 10)}T${s.slice(11) || (end ? "23:59:59" : "00:00")}`);
-const started = ev => new Date() >= at(ev.from);
+const started = ev => !ev.codeSoon && new Date() >= at(ev.from);
 const ended = ev => !!ev.until && new Date() > at(ev.until, true);
 const clock = s => s.length > 10 ? at(s).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }) : null;
 const eventNote = ev => {
   const { how: h, code, from, until } = ev, how = code ? `${h} with the code ${code}` : h;
+  if (ev.codeSoon && !ended(ev)) return `Coming via ${h} once the code is out${until ? ` (until ${day(until)})` : ""}.`;
   if (!started(ev)) return `Coming via ${how} on ${day(from)}.`;
   // Once it's over the code is no use any more, so it's left out.
   if (ended(ev)) return `Was only via ${h} (${day(from)} – ${day(until)}).`;
@@ -146,7 +149,7 @@ export const activeEvents = () => allEvents().map(ev => {
   const live = started(ev);
   return { ...ev, live, over: ended(ev), days: live ? (ev.until ? daysTo(ev.until) : null) : daysTo(ev.from),
     fromLabel: day(ev.from), untilLabel: ev.until && day(ev.until), fromTime: clock(ev.from), untilTime: ev.until && clock(ev.until) };
-}).filter(e => (e.live ? !e.over : e.days <= SOON_DAYS)).sort((a, b) => b.live - a.live || a.from.localeCompare(b.from));
+}).filter(e => !e.over && (e.live || e.days <= SOON_DAYS)).sort((a, b) => b.live - a.live || a.from.localeCompare(b.from));
 // Event-only shinies (EVENT_ONLY, GAME_EVENTS) never count toward a game's total, like locks.
 export const lockedIn = (m, gid) => !!gid && (SHINY_LOCKED.has(+m.dex) || !!EVENT_ONLY[+m.dex]
   || (GAME_LOCKS[gid] || []).some(k => k === +m.dex || k === `${+m.dex}:${m.form}`));
