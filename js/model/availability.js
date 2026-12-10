@@ -85,9 +85,8 @@ const GAME_EVENTS = {
   lza: {
     // Serebii serial-code page: code CELEBRATE30TH, Nov 12 2026 – Jan 7 2027.
     716: { how: "Mystery Gift", code: "CELEBRATE30TH", from: "2026-11-12", until: "2027-01-07" },
-    // The Pokémon Company's announcement and Serebii's news (Nov 12, 2026): Dec 10 2026 – Feb 4 2027;
-    // no code published yet, so it isn't shown as live (codeSoon).
-    717: { how: "Mystery Gift", codeSoon: true, from: "2026-12-10", until: "2027-02-04" },
+    // Serebii serial-code page (Shiny Yveltal Distribution): code ENJ0YH0L1DAYS, Dec 10 2026 – Feb 4 2027.
+    717: { how: "Mystery Gift", code: "ENJ0YH0L1DAYS", from: "2026-12-10", until: "2027-02-04" },
   },
   pogo: {
     // Serebii GO event page (tropicalparadise.shtml): Tropical Paradise, Dec 1 – 7 2026, new Shiny Pyukumuku;
