@@ -106,6 +106,12 @@ const GAME_EVENTS = {
     63: { how: "During New Year's 2027", event: "New Year's 2027", boosted: true, from: "2026-12-29 10:00", until: "2027-01-04 20:00" },
     190: { how: "During New Year's 2027", event: "New Year's 2027", boosted: true, from: "2026-12-29 10:00", until: "2027-01-04 20:00" },
     728: { how: "During New Year's 2027", event: "New Year's 2027", boosted: true, from: "2026-12-29 10:00", until: "2027-01-04 20:00" },
+    // Serebii GO Community Day page (communityday/classic:treecko.shtml): Treecko Community Day Classic, Jan 2 2027;
+    // Leek Duck (events/january-communitydayclassic2027): increased Shiny chance, 14:00 – 17:00 local time.
+    252: { how: "Community Day Classic", event: "Treecko Community Day Classic", boosted: true, from: "2027-01-02 14:00", until: "2027-01-02 17:00" },
+    // Serebii GO Community Day page (communityday/january2027.shtml): Charcadet Community Day, Jan 16 2027;
+    // Leek Duck (events/january-communityday2027): increased Shiny chance, 14:00 – 17:00 local time.
+    935: { how: "Community Day", event: "Charcadet Community Day", boosted: true, from: "2027-01-16 14:00", until: "2027-01-16 17:00" },
   },
 };
 // Events for many Pokémon at once (e.g. a recap Community Day): ONE hero card with the event's
