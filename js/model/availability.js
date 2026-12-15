@@ -112,6 +112,12 @@ const GAME_EVENTS = {
     // Serebii GO Community Day page (communityday/january2027.shtml): Charcadet Community Day, Jan 16 2027;
     // Leek Duck (events/january-communityday2027): increased Shiny chance, 14:00 – 17:00 local time.
     935: { how: "Community Day", event: "Charcadet Community Day", boosted: true, from: "2027-01-16 14:00", until: "2027-01-16 17:00" },
+    // Serebii front page news (Dec 15 2026): Winter Marathon: Warming Up, Jan 5 10:00 – Jan 11 20:00 2027, new Shiny
+    // Clobbopus (5 km Eggs, Field Research; Shiny Grapploct only by evolving, left out) and increased chance of Shiny
+    // Machop & Scraggy; same times on Leek Duck (events/winter-marathon-warming-up-2027).
+    852: { how: "Shiny debut in Winter Marathon", event: "Winter Marathon: Warming Up", from: "2027-01-05 10:00", until: "2027-01-11 20:00" },
+    66: { how: "During Winter Marathon", event: "Winter Marathon: Warming Up", boosted: true, from: "2027-01-05 10:00", until: "2027-01-11 20:00" },
+    559: { how: "During Winter Marathon", event: "Winter Marathon: Warming Up", boosted: true, from: "2027-01-05 10:00", until: "2027-01-11 20:00" },
   },
 };
 // Events for many Pokémon at once (e.g. a recap Community Day): ONE hero card with the event's
