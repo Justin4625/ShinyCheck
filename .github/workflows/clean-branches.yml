@@ -1,0 +1,47 @@
+# Delete news/... and claude/... branches whose commits are all already in main.
+# Runs after every push to main (e.g. a merged news check) and once a day.
+# A branch with even one commit main doesn't have is never touched.
+# Manual run: gh workflow run clean-branches.yml   (dry run: -f dry_run=true)
+name: Clean merged branches
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "30 4 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Only list the branches, delete nothing
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: clean-branches
+  cancel-in-progress: false
+
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Delete branches already in main
+        env:
+          DRY_RUN: ${{ inputs.dry_run || 'false' }}
+        run: |
+          git fetch --prune origin '+refs/heads/*:refs/remotes/origin/*'
+          for ref in $(git for-each-ref --format='%(refname:short)' refs/remotes/origin/news refs/remotes/origin/claude); do
+            branch="${ref#origin/}"
+            ahead=$(git rev-list --count "origin/main..$ref")
+            if [ "$ahead" = "0" ]; then
+              echo "In main: $branch"
+              [ "$DRY_RUN" = "true" ] || git push origin --delete "$branch"
+            else
+              echo "Kept ($ahead commit(s) not in main): $branch"
+            fi
+          done
