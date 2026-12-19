@@ -121,6 +121,10 @@ const GAME_EVENTS = {
     852: { how: "Shiny debut in Winter Marathon", event: "Winter Marathon: Warming Up", from: "2027-01-05 10:00", until: "2027-01-11 20:00" },
     66: { how: "During Winter Marathon", event: "Winter Marathon: Warming Up", boosted: true, from: "2027-01-05 10:00", until: "2027-01-11 20:00" },
     559: { how: "During Winter Marathon", event: "Winter Marathon: Warming Up", boosted: true, from: "2027-01-05 10:00", until: "2027-01-11 20:00" },
+    // Serebii GO event page (events/gonefishing.shtml, its year says 2026 but it's listed after Winter Marathon 2027) and front
+    // page news (Dec 18 2026): Gone Fishing, Jan 19 10:00 – Jan 25 20:00 2027, new Shiny Tatsugiri (all three forms);
+    // same times on Leek Duck (events/gone-fishing-2027).
+    978: { how: "Shiny debut in Gone Fishing", event: "Gone Fishing", from: "2027-01-19 10:00", until: "2027-01-25 20:00" },
   },
 };
 // Events for many Pokémon at once (e.g. a recap Community Day): ONE hero card with the event's
